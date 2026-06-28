@@ -1,0 +1,268 @@
+/* ============================================
+   Sweet Bliss Bakery — Unified Shared Theme
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --cream:    #fff8f2;
+  --peach:    #f7d9b9;
+  --peach-lt: #ffe4c8;
+  --brown:    #4b2e05;
+  --brown-md: #7a5b33;
+  --brown-lt: #5c3d14;
+  --orange:   #d36b00;
+  --orange-dk:#b35700;
+  --white:    #ffffff;
+  --shadow:   rgba(0,0,0,0.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cream);
+  color: var(--brown);
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+header {
+  background-color: var(--peach);
+  padding: 18px 0 14px;
+  text-align: center;
+  box-shadow: 0 4px 12px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2em;
+  color: var(--brown);
+  letter-spacing: 0.5px;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  margin: 0 14px;
+  text-decoration: none;
+  color: var(--brown);
+  font-weight: 600;
+  font-size: 0.95em;
+  letter-spacing: 0.3px;
+  transition: color 0.25s;
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -3px;
+  width: 0; height: 2px;
+  background: var(--orange);
+  transition: width 0.25s;
+}
+
+nav a:hover {
+  color: var(--orange);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ── FOOTER ── */
+footer {
+  background-color: var(--peach);
+  text-align: center;
+  padding: 22px 20px;
+  margin-top: 50px;
+  color: var(--brown);
+  font-size: 0.9em;
+  letter-spacing: 0.2px;
+}
+
+/* ── BUTTON ── */
+.btn {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--white);
+  padding: 13px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1em;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.25s;
+}
+
+.btn:hover {
+  background-color: var(--orange-dk);
+  transform: scale(1.05);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--orange);
+  margin: 18px auto 36px;
+  border-radius: 2px;
+}
+
+/* ── PAGE HERO — Decorative Banner ── */
+.page-hero {
+  position: relative;
+  background: linear-gradient(120deg, #4b2e05 0%, #7a3f00 45%, #d36b00 100%);
+  padding: 90px 24px 80px;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Scattered circle decorations */
+.page-hero::before {
+  content: '';
+  position: absolute;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  top: -80px; left: -80px;
+  pointer-events: none;
+}
+.page-hero::after {
+  content: '';
+  position: absolute;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  bottom: -60px; right: -40px;
+  pointer-events: none;
+}
+
+/* Wavy bottom clip */
+.page-hero-wave {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 48px;
+  background: var(--cream);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.page-hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #ffe4c8;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 5px 18px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+.page-hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2em;
+  color: #fff;
+  margin-bottom: 14px;
+  line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.page-hero p {
+  color: #ffe4c8;
+  font-size: 1.05em;
+  max-width: 480px;
+  margin: 0 auto;
+  opacity: 0.9;
+  line-height: 1.7;
+}
+
+/* ── RESPONSIVE HERO ── */
+@media (max-width: 768px) {
+  .page-hero          { padding: 70px 20px 65px; }
+  .page-hero h2       { font-size: 2.1em; }
+  .page-hero p        { font-size: 0.95em; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  from { transform: translateX(-36px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+@keyframes slideRight {
+  from { transform: translateX(36px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.fade-in    { animation: fadeIn    0.9s ease both; }
+.slide-left { animation: slideLeft 0.9s ease both; }
+.slide-right{ animation: slideRight 0.9s ease both; }
+
+/* ── HAMBURGER NAV ── */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 12px;
+  margin-top: 8px;
+}
+.hamburger span {
+  display: block;
+  width: 26px; height: 3px;
+  background: var(--brown);
+  border-radius: 2px;
+  margin: 5px 0;
+  transition: all 0.3s;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav a { margin: 0 9px; font-size: 0.88em; }
+}
+
+@media (max-width: 640px) {
+  header { padding: 14px 16px 12px; }
+  header h1 { font-size: 1.55em; }
+
+  .hamburger { display: block; margin: 8px auto 0; }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    background: var(--peach-lt);
+    padding: 10px 0 16px;
+    margin-top: 8px;
+  }
+  nav.open { display: flex; }
+  nav a {
+    margin: 0;
+    padding: 10px 24px;
+    font-size: 0.95em;
+    border-bottom: 1px solid rgba(75,46,5,0.08);
+  }
+  nav a:last-child { border-bottom: none; }
+  nav a::after { display: none; }
+}

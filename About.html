@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – Sweet Bliss Bakery</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── STORY ── */
+    .about-story {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .about-story h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9em;
+      color: var(--orange-dk);
+      margin-bottom: 10px;
+    }
+    .about-story p {
+      color: var(--brown-lt);
+      font-size: 1em;
+      line-height: 1.85;
+      margin-bottom: 15px;
+    }
+
+    /* ── VALUES ── */
+    .values-section {
+      background-color: #fff3e6;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .values-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+    .values-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      max-width: 900px;
+      margin: 10px auto 0;
+    }
+    .value-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 35px 22px;
+      width: 200px;
+      box-shadow: 0 4px 15px var(--shadow);
+      transition: transform 0.3s;
+    }
+    .value-card:hover { transform: translateY(-6px); }
+    .value-card .icon { font-size: 2.4em; margin-bottom: 12px; }
+    .value-card h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--orange-dk);
+      margin-bottom: 8px;
+      font-size: 1.05em;
+    }
+    .value-card p { font-size: 0.85em; color: var(--brown-md); line-height: 1.6; }
+
+    /* ── TEAM ── */
+    .team-section {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .team-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+    .team-section p { color: var(--brown-lt); line-height: 1.85; }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      background: var(--orange);
+      color: var(--white);
+      text-align: center;
+      padding: 55px 20px;
+    }
+    .cta-strip h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      margin-bottom: 14px;
+    }
+    .cta-strip p { font-size: 1em; margin-bottom: 26px; opacity: 0.92; }
+    .cta-strip .btn {
+      background: var(--white);
+      color: var(--orange);
+    }
+    .cta-strip .btn:hover { background: var(--cream); }
+
+    @media (max-width: 600px) {
+      .values-grid { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍰 Sweet Bliss Bakery</h1>
+    <button class="hamburger" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav">
+      <a href="bakery.html">Home</a>
+      <a href="Menu.html">Menu</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="page-hero fade-in">
+    <div class="page-hero-badge">About Us</div>
+    <h2>🧁 Our Story</h2>
+    <p>Where every bite is baked with love, passion, and the finest ingredients.</p>
+    <div class="page-hero-wave"></div>
+  </section>
+
+  <!-- Story -->
+  <section class="about-story fade-in">
+    <h3>Welcome to Sweet Bliss Bakery</h3>
+    <div class="divider"></div>
+    <p>We take pride in offering a delightful range of freshly baked goods, savory snacks, and traditional mithai that bring sweetness to every occasion.</p>
+    <p>Our expert bakers and confectioners use only the finest ingredients to craft treats that taste as good as they look. From soft cupcakes and creamy cakes to golden puffs and classic gulab jamuns, we blend modern bakery art with traditional sweetness.</p>
+    <p>At Sweet Bliss, we believe in spreading happiness through flavor, freshness, and creativity — because every moment deserves a touch of bliss!</p>
+  </section>
+
+  <!-- Values -->
+  <section class="values-section">
+    <h3>Our Promise to You</h3>
+    <div class="divider"></div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="icon">🌅</div>
+        <h4>Fresh Daily</h4>
+        <p>Everything baked fresh every morning, never day-old.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">⭐</div>
+        <h4>Premium Quality</h4>
+        <p>Only the finest ingredients go into our recipes.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🧼</div>
+        <h4>Hygienic</h4>
+        <p>Prepared and packaged with utmost cleanliness.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">💕</div>
+        <h4>Made with Love</h4>
+        <p>Every treat crafted with passion and care.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team-section fade-in">
+    <h3>Our Bakers</h3>
+    <div class="divider"></div>
+    <p>Our talented team of bakers and confectioners brings together years of culinary expertise and a deep love for the craft. From traditional Pakistani mithai to contemporary cakes, each creation is a reflection of their dedication and artistry.</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-strip">
+    <h3>Ready to Taste the Bliss?</h3>
+    <p>Explore our menu and place your order — freshness guaranteed!</p>
+    <a href="order.html" class="btn">Order Now</a>
+  </section>
+
+  <footer>
+    <p>© 2025 Sweet Bliss Bakery | Freshly Baked with Love 💕</p>
+  </footer>
+
+<script>
+function toggleNav(){
+  document.getElementById("mainNav").classList.toggle("open");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback – Sweet Bliss Bakery</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── FEEDBACK FORM ── */
+    .feedback-container {
+      max-width: 640px;
+      margin: 55px auto;
+      padding: 0 20px;
+    }
+    .feedback-form {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 44px 40px;
+      box-shadow: 0 8px 30px var(--shadow);
+    }
+    .feedback-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6em;
+      color: var(--brown);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .feedback-form > p {
+      text-align: center;
+      color: var(--brown-md);
+      font-size: 0.9em;
+      margin-bottom: 28px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 6px;
+      font-size: 0.9em;
+    }
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 15px;
+      border: 1.5px solid var(--peach);
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.93em;
+      color: var(--brown);
+      background: var(--cream);
+      transition: border-color 0.25s, box-shadow 0.25s;
+      box-sizing: border-box;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(211,107,0,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* Star Rating */
+    .star-rating {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .star-rating input { display: none; }
+    .star-rating label {
+      font-size: 2em;
+      color: #ddd;
+      cursor: pointer;
+      transition: color 0.2s;
+      margin-bottom: 0;
+      font-weight: normal;
+    }
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label { color: #f5a623; }
+    .rating-info { font-size: 0.8em; color: #aaa; margin-top: 5px; }
+
+    /* Submit */
+    .submit-btn {
+      width: 100%;
+      background-color: var(--orange);
+      color: var(--white);
+      padding: 14px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1em;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .submit-btn:hover { background-color: var(--orange-dk); transform: scale(1.02); }
+    .submit-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+    /* Success */
+    .success-message {
+      display: none;
+      background: #fff3e6;
+      border: 1.5px solid var(--orange);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--orange-dk);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .feedback-form { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍰 Sweet Bliss Bakery</h1>
+    <button class="hamburger" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav">
+      <a href="bakery.html">Home</a>
+      <a href="Menu.html">Menu</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="page-hero fade-in">
+    <div class="page-hero-badge">Your Opinion Matters</div>
+    <h2>💬 Share Your Thoughts</h2>
+    <p>Your feedback helps us bake better — we read every single response!</p>
+    <div class="page-hero-wave"></div>
+  </section>
+
+  <!-- Form -->
+  <div class="feedback-container">
+    <div class="feedback-form fade-in">
+      <h3>We Value Your Feedback</h3>
+      <p>At Sweet Bliss Bakery, your opinion makes us sweeter every day.</p>
+
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="e.g. Ayesha Khan">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. ayesha@email.com">
+      </div>
+
+      <div class="form-group">
+        <label for="product">Which product did you try?</label>
+        <select id="product">
+          <option value="" disabled selected>Select a product...</option>
+          <option>Chocolate Cake</option>
+          <option>Colourful Cupcakes</option>
+          <option>Fresh Bread</option>
+          <option>Digestive Biscuits</option>
+          <option>Gulab Jamun</option>
+          <option>Other / General Feedback</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="star-rating">
+          <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+          <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+          <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+          <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+          <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+        </div>
+        <p class="rating-info">Click to rate from 1 to 5 stars</p>
+      </div>
+
+      <div class="form-group">
+        <label for="comments">Your Feedback</label>
+        <textarea id="comments" placeholder="Tell us what you loved, or how we can improve..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitFeedback()">Submit Feedback 🎉</button>
+
+      <div class="success-message" id="successMsg">
+        🧁 Thank you for your feedback! It means the world to us. We'll keep baking with love!
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Sweet Bliss Bakery | Freshly Baked with Love 💕</p>
+  </footer>
+
+  <script>
+    function submitFeedback() {
+      const name     = document.getElementById('name').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const comments = document.getElementById('comments').value.trim();
+      if (!name || !email || !comments) {
+        alert('Please fill in your name, email, and feedback before submitting.');
+        return;
+      }
+      const msg = document.getElementById('successMsg');
+      msg.style.display = 'block';
+      const btn = document.querySelector('.submit-btn');
+      btn.disabled = true;
+      msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+
+<script>
+function toggleNav(){
+  document.getElementById("mainNav").classList.toggle("open");
+}
+</script>
+</body>
+</html>
